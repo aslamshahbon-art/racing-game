@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Realistic Racing Game</title>
+</head>
+<body style="text-align:center; font-family:sans-serif; background:#222; color:white;">
+  <h2>🏁 Realistic Racing</h2>
+  <p>Use ← → to move</p>
+
+  <canvas id="game" width="400" height="650"
+    style="border:3px solid white; background:#2f2f2f;"></canvas>
+
+  <p>Score: <span id="score">0</span></p>
+  <p>Level: <span id="level">1</span></p>
+  <p>Record: <span id="record">0</span></p>
+
+  <script>
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+
+    let carX = 175;
+    let enemyX = 175;
+    let enemyY = -120;
+    let score = 0;
+    let level = 1;
+    let speed = 3;
+    let roadOffset = 0;
+    let gameRunning = true;
+
+    // Load record
+    let record = localStorage.getItem("raceRecord") || 0;
+    document.getElementById("record").innerText = record;
+
+    document.addEventListener("keydown", e => {
+      if (!gameRunning) return;
+      if (e.key === "ArrowLeft" && carX > 20) carX -= 30;
+      if (e.key === "ArrowRight" && carX < 330) carX += 30;
+    });
+
+    function drawCar(x, y, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, 50, 100);
+
+      ctx.fillStyle = "lightblue";
+      ctx.fillRect(x + 10, y + 15, 30, 25);
+
+      ctx.fillStyle = "black";
+      ctx.beginPath();
+      ctx.arc(x + 12, y + 100, 7, 0, Math.PI * 2);
+      ctx.arc(x + 38, y + 100, 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawRoad() {
+      //
